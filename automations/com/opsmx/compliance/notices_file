@@ -1,0 +1,9 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: notifications file
+description: Generates a notifications file for a given release that will pull the needed library and copyright information 
+functions: [License compliance]
+personas: [Complinance]
+requests:
+  - Generate a consolidated notices file for the latest version of{{application}}.
+ 
