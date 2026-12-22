@@ -1,0 +1,9 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: Open SAST Issues Across Enterprise 
+description: List All Software Projects that have an open SAST Issue 
+functions: [Security Reporting]
+personas: [Security]
+requests:
+  - Can you generate a report showing ALL SAST issues open across my enterprise 
+ 
