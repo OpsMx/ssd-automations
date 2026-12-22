@@ -1,0 +1,9 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: Threat Assessment
+description: Report will expose all of the critical threats across the enterprise  
+functions: [Security Reporting]
+personas: [Security]
+requests:
+  - Can you run a threat assessment for all of my applications running in my production environment
+ 
