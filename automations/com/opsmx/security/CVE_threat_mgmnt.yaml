@@ -1,0 +1,9 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: CVE Threat Intel
+description: Gather disclosed CVEs in the last 24 hours and map against my environment  
+functions: [Security Discovery]
+personas: [Security]
+requests:
+  - show me a list of all CVE Disclosed in the last 24 Hours and cross reference against my environment to expose any potential threats
+ 
