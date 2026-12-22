@@ -5,5 +5,5 @@ description: Generates a notifications file for a given release that will pull t
 functions: [License compliance]
 personas: [Complinance]
 requests:
-  - Generate a consolidated notices file for the latest version of{{application}}.
+  - Generate a consolidated notices file for the latest version of {{application}}.
  
