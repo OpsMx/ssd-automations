@@ -1,0 +1,21 @@
+# The only values allowed in `personas`, `functions` and `useCases`.
+# To add one, change this file in the same pull request and say why.
+personas:
+  - Developer
+  - Security engineer
+  - Engineering manager
+  - DevOps engineer
+  - Compliance officer
+functions:
+  - Vulnerability response
+  - Security discovery
+  - Security reporting
+  - License compliance
+  - Secrets management
+useCases:
+  - Triage a new repository
+  - Respond to a new CVE
+  - Prepare a release
+  - Report security progress
+  - Find exposed secrets
+  - Review license obligations
