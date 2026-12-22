@@ -6,4 +6,3 @@ functions: [License compliance]
 personas: [Complinance]
 requests:
   - Generate a consolidated notices file for the latest version of {{application}}.
- 
