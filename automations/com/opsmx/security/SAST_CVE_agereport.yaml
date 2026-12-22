@@ -1,0 +1,9 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: CVE and SAST Aging Report
+description: The ability to monitor progress of security issue cleanup by looking at the age of set of items and report on progress   
+functions: [Security Reporting]
+personas: [Security]
+requests:
+  - Can you show me an aging report Across all applications specifically for CVEs and SATS Security issues
+ 
