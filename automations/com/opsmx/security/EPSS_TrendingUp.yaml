@@ -1,0 +1,8 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: Emerging Threats 
+description: Reporting that Shows CVEs with EPSS Scores that are trending Upward and pose a greater threat 
+functions: [Security Reporting]
+personas: [Security engineer]
+requests:
+  - Show me all of the CVEs in my enviroment whos EPSS Scores are trending up
