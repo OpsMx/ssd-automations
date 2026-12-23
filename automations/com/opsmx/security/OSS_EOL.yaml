@@ -1,0 +1,9 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: EOL Risk Report
+description: Report that will identify all of the EOL risk in the open source across the enterprise   
+functions: [Compliance Reporting]
+personas: [Compliance officer]
+requests:
+  - Can you show me all of the Open Source Packages that have Critical and High End of life risk
+ 
