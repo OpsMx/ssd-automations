@@ -3,6 +3,6 @@ kind: Automation
 name: CIS Benchmark Compliance  
 description: Understand your deployment compliance with CIS Benchmarks across your enterprise 
 functions: [Security Reporting]
-personas: [Security]
+personas: [Security engineer]
 requests:
   - Please generate a report to shows my compliance with the CIS Benchmark Policies
