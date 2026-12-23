@@ -70,5 +70,11 @@ def is_documented(root, path):
     return (folder / "README.md").is_file() and (folder / "example-output.md").is_file()
 
 
+def canonical(value, allowed):
+    """The taxonomy's spelling of a value, or None. As in SSD, capitals and spacing do not count."""
+    key = " ".join(str(value).split()).lower()
+    return next((a for a in allowed if a.lower() == key), None)
+
+
 def taxonomy(root):
     return load_yaml((Path(root) / "taxonomy.yaml").read_text(encoding="utf-8"))

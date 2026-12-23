@@ -11,6 +11,7 @@ functions:
   - Security discovery
   - Security reporting
   - License compliance
+  - Compliance reporting
   - Secrets management
 useCases:
   - Triage a new repository

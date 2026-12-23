@@ -57,6 +57,14 @@ class LibraryTest(unittest.TestCase):
         self.write("automations/com/demo/report.yaml", YAML.replace("[Developer]", "[Complinance]"))
         self.assertIn("'Complinance' is not in taxonomy.yaml", self.messages())
 
+    def test_capitals_do_not_count_and_the_catalog_uses_the_list_spelling(self):
+        self.write("automations/com/demo/report.yaml", YAML.replace("[Security reporting]", "[Security Reporting]"))
+        self.assertEqual(self.messages(), "")
+        build_catalog.build(self.root, self.root / "site")
+        html = (self.root / "site/function.html").read_text(encoding="utf-8")
+        self.assertIn("<h2>Security reporting</h2>", html)
+        self.assertNotIn("Not yet classified", html)
+
     def test_an_unclosed_parameter_is_refused(self):
         self.write("automations/com/demo/report.yaml", YAML.replace("{{application}}", "{{application"))
         self.assertIn("never closed", self.messages())

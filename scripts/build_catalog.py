@@ -22,6 +22,11 @@ table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem}
 
 def load(root):
     items = []
+    allowed = lib.taxonomy(root)
+
+    def spelled(kind, values):
+        return list(dict.fromkeys(lib.canonical(v, allowed[kind]) or v for v in values))
+
     for path in lib.automation_files(root):
         item = lib.load_yaml(path.read_text(encoding="utf-8"))
         folder = lib.docs_folder(root, path)
@@ -36,7 +41,9 @@ def load(root):
             meta=meta or {},
             body=body,
             output=output.read_text(encoding="utf-8") if output.is_file() else "",
-            useCases=(meta or {}).get("useCases") or [],
+            personas=spelled("personas", item["personas"]),
+            functions=spelled("functions", item["functions"]),
+            useCases=spelled("useCases", (meta or {}).get("useCases") or []),
         )
         items.append(item)
     return sorted(items, key=lambda i: (not i["documented"], i["name"].lower()))
@@ -65,7 +72,7 @@ def grouped(items, key, values):
         matching = [i for i in items if value in i[key]]
         if matching:
             sections.append(f"<h2>{escape(value)}</h2>{listing(matching)}")
-    rest = [i for i in items if not i[key]]
+    rest = [i for i in items if not set(i[key]) & set(values)]
     if rest:
         sections.append(f"<h2>Not yet classified</h2>{listing(rest)}")
     return "".join(sections)

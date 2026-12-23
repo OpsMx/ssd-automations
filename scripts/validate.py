@@ -72,7 +72,7 @@ def check_automation(root, path, allowed):
         if len(values) > lib.TAGS_MAX:
             errors.append(f"at most {lib.TAGS_MAX} {kind}")
         for value in values:
-            if value not in allowed[kind]:
+            if not lib.canonical(value, allowed[kind]):
                 errors.append(f"'{value}' is not in taxonomy.yaml under {kind}")
 
     requests = doc.get("requests")
@@ -109,7 +109,7 @@ def check_readme(readme, automation, allowed):
     if not isinstance(use_cases, list) or not use_cases:
         errors.append("useCases must list at least one value from taxonomy.yaml")
     else:
-        errors += [f"'{v}' is not in taxonomy.yaml under useCases" for v in use_cases if v not in allowed["useCases"]]
+        errors += [f"'{v}' is not in taxonomy.yaml under useCases" for v in use_cases if not lib.canonical(v, allowed["useCases"])]
     if not isinstance(meta.get("changesData"), bool):
         errors.append("changesData must be true or false")
     for key in ("author", "testedOn"):
