@@ -3,6 +3,6 @@ kind: Automation
 name: SOC2 Compliance
 description: Report that shows any and all SOC 2 Violations for a given application 
 functions: [Compliance Reporting]
-personas: [Compliance]
+personas: [Compliance officer]
 requests:
   - Can you show me a SOC 2 Report for {{application}} based on the SOC 2 policies that are measured
