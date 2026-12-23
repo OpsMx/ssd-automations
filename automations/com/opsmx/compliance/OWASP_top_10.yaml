@@ -3,7 +3,7 @@ kind: Automation
 name: OWASP Top 10 Compliance
 description: How can I asses my organizations OWSP top 10 Compliance   
 functions: [Compliance Reporting]
-personas: [Compliance]
+personas: [Compliance officer]
 requests:
   - Can you generate a OWASP top 10 Report across all applications to help me determine if we are compliant
  
