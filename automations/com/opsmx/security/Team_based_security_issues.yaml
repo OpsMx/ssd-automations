@@ -1,0 +1,8 @@
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: Team Security Tech Debt
+description: Report Showing the amount of open vulnerabilities per team
+functions: [Security Reporting]
+personas: [Security engineer]
+requests:
+  - can you map all open vulnerabilities to teams in the system
