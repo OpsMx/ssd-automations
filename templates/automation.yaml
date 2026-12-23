@@ -1,0 +1,11 @@
+# Copy to automations/com/<you or your organisation>/<area>/<name>.yaml
+# Letters, digits, - and _ only. The path is permanent once published.
+apiVersion: automation.opsmx.io/v1
+kind: Automation
+name: Short name of the automation
+description: What it does, and what it changes. Say "Read-only." if it changes nothing.
+functions: [Vulnerability response]   # from taxonomy.yaml
+personas: [Security engineer]         # from taxonomy.yaml
+requests:                             # 1 to 20, run in order
+  - Report the active security issues of the application {{application}}.
+  - From that report, name the five issues to deal with first. Do not change anything.
